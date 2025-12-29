@@ -1,22 +1,40 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Navbar } from "@/components/navbar"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Search, Wrench, Zap, Clock, Shield, Star, ArrowRight } from "lucide-react"
-import Link from "next/link"
-import type { UserRole } from "@/lib/types"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Navbar } from "@/components/navbar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Search,
+  Wrench,
+  Zap,
+  Clock,
+  Shield,
+  Star,
+  ArrowRight
+} from "lucide-react";
+import Link from "next/link";
+import type { UserRole } from "@/lib/types";
 
 export default function Home() {
-  const [currentRole, setCurrentRole] = useState<UserRole>("client")
-  const [searchQuery, setSearchQuery] = useState("")
+  const [currentRole, setCurrentRole] = useState<UserRole>("client");
+  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   const handleSearch = () => {
-    console.log("[v0] Searching for:", searchQuery)
-  }
+    if (searchQuery.trim()) {
+      router.push(`/search?query=${encodeURIComponent(searchQuery)}`);
+    } else {
+      router.push("/search");
+    }
+  };
+
+  const handleCategoryClick = (category: "plumber" | "electrician") => {
+    router.push(`/search?category=${category}`);
+  };
 
   return (
     <>
@@ -33,8 +51,9 @@ export default function Home() {
               Find Trusted Service Professionals in Minutes
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 text-balance leading-relaxed px-2">
-              Connect with verified plumbers and electricians for emergency repairs and scheduled maintenance. Fast,
-              reliable, and professional service when you need it most.
+              Connect with verified plumbers and electricians for emergency
+              repairs and scheduled maintenance. Fast, reliable, and
+              professional service when you need it most.
             </p>
 
             {/* Search Bar */}
@@ -59,7 +78,10 @@ export default function Home() {
             </div>
 
             <Link href="/emergency">
-              <Button variant="outline" className="gap-2 bg-transparent text-sm sm:text-base">
+              <Button
+                variant="outline"
+                className="gap-2 bg-transparent text-sm sm:text-base"
+              >
                 Or post an emergency request
                 <ArrowRight className="h-4 w-4" />
               </Button>
@@ -75,18 +97,26 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-foreground">
               Browse by Service
             </h2>
-            <p className="text-base sm:text-lg text-muted-foreground">Choose the type of service you need</p>
+            <p className="text-base sm:text-lg text-muted-foreground">
+              Choose the type of service you need
+            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-border bg-card group">
+            <Card
+              className="hover:shadow-lg transition-shadow cursor-pointer border-border bg-card group"
+              onClick={() => handleCategoryClick("plumber")}
+            >
               <CardContent className="p-6 sm:p-8">
                 <div className="bg-primary/10 w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <Wrench className="h-7 w-7 sm:h-8 sm:w-8 text-primary" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-2 text-card-foreground">Plumbing Services</h3>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2 text-card-foreground">
+                  Plumbing Services
+                </h3>
                 <p className="text-sm sm:text-base text-muted-foreground mb-4 leading-relaxed">
-                  Emergency repairs, installations, maintenance, and inspections by licensed plumbers
+                  Emergency repairs, installations, maintenance, and inspections
+                  by licensed plumbers
                 </p>
                 <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
@@ -105,14 +135,20 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-border bg-card group">
+            <Card
+              className="hover:shadow-lg transition-shadow cursor-pointer border-border bg-card group"
+              onClick={() => handleCategoryClick("electrician")}
+            >
               <CardContent className="p-6 sm:p-8">
                 <div className="bg-secondary/10 w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
                   <Zap className="h-7 w-7 sm:h-8 sm:w-8 text-secondary" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-2 text-card-foreground">Electrical Services</h3>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2 text-card-foreground">
+                  Electrical Services
+                </h3>
                 <p className="text-sm sm:text-base text-muted-foreground mb-4 leading-relaxed">
-                  Expert electrical work for residential and commercial properties by certified electricians
+                  Expert electrical work for residential and commercial
+                  properties by certified electricians
                 </p>
                 <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
@@ -142,7 +178,9 @@ export default function Home() {
               <div className="bg-success/10 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-7 w-7 sm:h-8 sm:w-8 text-success" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">Verified Professionals</h3>
+              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">
+                Verified Professionals
+              </h3>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 All service providers are background-checked and verified
               </p>
@@ -152,7 +190,9 @@ export default function Home() {
               <div className="bg-warning/10 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-7 w-7 sm:h-8 sm:w-8 text-warning" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">Fast Response</h3>
+              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">
+                Fast Response
+              </h3>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 Get quotes within minutes for urgent service requests
               </p>
@@ -162,7 +202,9 @@ export default function Home() {
               <div className="bg-primary/10 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Star className="h-7 w-7 sm:h-8 sm:w-8 text-primary" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">Quality Guaranteed</h3>
+              <h3 className="text-lg sm:text-xl font-bold mb-2 text-foreground">
+                Quality Guaranteed
+              </h3>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 Rated 4.9/5 stars by thousands of satisfied customers
               </p>
@@ -171,5 +213,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  )
+  );
 }
